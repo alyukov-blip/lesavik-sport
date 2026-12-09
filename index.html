@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesavik-Sport — журнал тренировок</title>
+<style>
+:root{--bg:#f2f2f2;--card:#fff;--tx:#151515;--mu:#666;--bd:#d8d8d8;--ac:#d71920;--ac2:#fff;--ok:#b5121b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101010;--card:#1c1c1e;--tx:#f5f5f5;--mu:#aaa;--bd:#393939;--ac:#ed1c24;--ac2:#fff;--ok:#ff5252;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101010;--card:#1c1c1e;--tx:#f5f5f5;--mu:#aaa;--bd:#393939;--ac:#ed1c24;--ac2:#fff;--ok:#ff5252;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 10px}
+nav,.seg{display:flex;gap:6px;margin-bottom:14px}
+nav button,.seg button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+nav button.on,.seg button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+.btn{padding:9px 14px;border:0;border-radius:9px;background:var(--ac);color:var(--ac2);font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd);font-weight:500}
+.btn.x{background:transparent;color:var(--mu);padding:2px 8px;border:0;font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1;min-width:110px}.row>.btn{flex:0 0 auto}
+.ex{border-top:1px solid var(--bd);padding:10px 0}
+.eh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.eh b{flex:1}.k{color:var(--ok);font-weight:700;white-space:nowrap}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px}
+.sc{border:1px solid var(--bd);border-radius:9px;padding:5px;background:var(--bg)}
+.sc label{text-align:center;margin:0 0 3px}
+.sc input{margin-bottom:3px;padding:6px;text-align:center;background:var(--card)}
+.tot{margin-top:10px;font-weight:600}
+.sum{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.sum div{font-size:12px;color:var(--mu)}.sum b{display:block;font-size:22px;color:var(--tx)}
+.mu{color:var(--mu);font-size:13px}
+.je{border-top:1px solid var(--bd);padding:10px 0}.je:first-child{border-top:0}
+.je .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+[hidden]{display:none!important}
+
+.brand{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 14px;background:#111;color:#fff;border-radius:14px;border-bottom:4px solid #d71920}
+.brand img{width:54px;height:54px;object-fit:contain;background:#000;border-radius:7px;flex:0 0 auto}
+.brand-copy{min-width:0}.brand-name{font-size:20px;font-weight:800;letter-spacing:.2px;line-height:1.15}.brand-sub{font-size:12px;color:#ddd;margin-top:4px}
+.brand-accent{color:#ed1c24}
+@media(min-width:640px){.brand{padding:14px 18px}.brand img{width:62px;height:62px}.brand-name{font-size:23px}}
+</style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/icon-192.png">
+
+
+</head>
+<body>
+<main>
+<header class="brand" role="banner">
+  <img src="/lesavik-logo.png" alt="Логотип компании Лесавик">
+  <div class="brand-copy">
+    <div class="brand-name">Lesavik<span class="brand-accent">-Sport</span></div>
+    <div class="brand-sub">Умный журнал тренировок</div>
+  </div>
+</header>
+<nav id="nav">
+<button data-t="plan" class="on">План</button>
+<button data-t="journal">Журнал</button>
+<button data-t="profile">Атлет</button>
+</nav>
+
+<section id="profile" hidden>
+<div class="card">
+<h2>Физические параметры</h2>
+<div class="grid">
+<div><label>Пол</label><select id="sex"><option value="m">Мужской</option><option value="f">Женский</option></select></div>
+<div><label>Возраст, лет</label><input id="age" type="number" min="12" max="99"></div>
+<div><label>Рост, см</label><input id="h" type="number" min="100" max="250"></div>
+<div><label>Вес, кг</label><input id="w" type="number" min="30" max="250" step="0.1"></div>
+</div>
+<div class="sum"><div>Базовый обмен<b id="bmr">—</b></div><div>С умеренной активностью<b id="tdee">—</b></div><div>ИМТ<b id="bmi">—</b></div></div>
+<p class="mu">Данные сохраняются в браузере. Вес влияет на расчёт калорий.</p>
+</div>
+</section>
+
+<section id="plan">
+<div class="card">
+<h2>Сколько раз в неделю тренируетесь?</h2>
+<div class="seg" id="fq"></div>
+<p class="mu" id="fhint"></p>
+<div class="row"><div style="max-width:200px"><label>Отдых между подходами, сек</label><input id="rest" type="number" min="0" step="10"></div>
+<div style="max-width:260px"><label>Интенсивность силовой</label><select id="lvl"><option value="3">Лёгкая (MET 3)</option><option value="4">Умеренная (MET 4)</option><option value="5">Тяжёлая (MET 5)</option></select></div></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--tx)"><input type="checkbox" id="usecal" style="width:auto"> Учитывать расход по смарт-часам из журнала</label>
+<p class="mu" id="calinfo"></p>
+<p class="mu">Выбор программы заменяет текущий план. Дальше упражнения, дни, подходы и нагрузку можно менять. Изменения сохраняются автоматически.</p>
+</div>
+<div id="days"></div>
+<div class="card" id="weekCard" hidden>
+<div class="sum"><div>План на неделю, ккал<b id="weekK">0</b></div><div>Тренировок<b id="weekN">0</b></div></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="saveplan">Сохранить план</button></div>
+</div>
+</section>
+
+<section id="journal" hidden>
+<div class="card">
+<h2>Новая запись (по факту)</h2>
+<div class="row">
+<div><label>Дата</label><input id="jdate" type="date"></div>
+<div style="flex:2"><label>Подставить комплекс из плана</label><select id="jsel"></select></div>
+<button class="btn g" id="jfill">Подставить</button>
+</div>
+<div class="row" style="margin-top:10px"><div><label>Название</label><input id="jname" placeholder="Название тренировки"></div></div>
+<div id="jform"></div>
+<div class="row" style="margin-top:10px"><div style="max-width:320px"><label>Расход по смарт-часам, ккал (факт, необязательно)</label><input id="jwk" type="number" min="0" placeholder="например 420"></div></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="tolog">✔ Записать в журнал</button><button class="btn g" id="jclear">Очистить форму</button></div>
+</div>
+<div class="card"><h2>Итоги</h2><div class="sum" id="jsum"></div></div>
+<div class="card"><h2>История</h2><div id="jlist" class="mu">Записей пока нет.</div></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+
+const S=(n,g,rom,bw)=>({n,g,rom,bw,t:'s'}),C=(n,a,b,g)=>({n,g:g||'Кардио',t:'c',a,b,lab:g==='Баня и сауна'?'Жар / активность, %':g==='Плавание'?'Интенсивность, %':'Нагрузка, % от максимума'});
+const L={
+bench:S('Жим лёжа','Грудь',.45,0),inc:S('Жим на наклонной скамье','Грудь',.45,0),dbp:S('Жим гантелей лёжа','Грудь',.45,0),fly:S('Разводка гантелей','Грудь',.5,0),
+dips:S('Отжимания на брусьях','Грудь / трицепс',.5,.9),pu:S('Отжимания от пола','Грудь',.4,.65),
+pull:S('Подтягивания','Спина',.6,1),row:S('Тяга штанги в наклоне','Спина',.45,0),pd:S('Тяга верхнего блока','Спина',.6,0),
+cabrow:S('Тяга нижнего блока','Спина',.5,0),dbrow:S('Тяга гантели в наклоне','Спина',.45,0),hyper:S('Гиперэкстензия','Спина / ягодицы',.4,.4),
+ohp:S('Жим штанги стоя','Плечи',.6,0),lat:S('Разведение гантелей в стороны','Плечи',.45,0),rear:S('Разводка в наклоне (задняя дельта)','Плечи',.4,0),shrug:S('Шраги','Трапеции',.1,0),
+bi:S('Подъём штанги на бицепс','Бицепс',.45,0),ham:S('Молотки с гантелями','Бицепс',.45,0),
+tri:S('Французский жим','Трицепс',.4,0),pushd:S('Разгибание рук на блоке','Трицепс',.4,0),
+sq:S('Приседания со штангой','Ноги',.6,.6),lp:S('Жим ногами','Ноги',.5,0),lunge:S('Выпады','Ноги',.5,.6),lext:S('Разгибание ног','Ноги',.45,0),
+legc:S('Сгибание ног лёжа','Ноги',.4,0),rdl:S('Румынская тяга','Ноги / ягодицы',.5,0),dl:S('Становая тяга','Ноги / спина',.6,0),hipt:S('Ягодичный мост','Ягодицы',.3,0),calf:S('Подъём на носки стоя','Икры',.1,1),
+crunch:S('Скручивания','Пресс',.3,.3),legr:S('Подъём ног в висе','Пресс',.5,.4),
+bike:C('Велотренажёр',3,12.5),ell:C('Эллиптический тренажёр',3.5,10),tread:C('Беговая дорожка',3,12),rower:C('Гребной тренажёр',4.8,12),stair:C('Степпер',4,9),
+swimc:C('Плавание кролем',5,10,'Плавание'),swimb:C('Плавание брассом',4.5,10.3,'Плавание'),swimr:C('Плавание спокойное',3.5,6,'Плавание'),
+sauna:C('Финская сауна',1.3,2.2,'Баня и сауна'),banya:C('Русская баня',1.4,2.5,'Баня и сауна'),hamam:C('Хаммам',1.2,1.8,'Баня и сауна')
+};
+
+// Программы: количество тренировок в неделю → комплексы
+const PR={
+1:[{n:'Всё тело',s:2,ex:['sq','bench','pd','ohp','rdl','bi','tri','crunch']}],
+2:[{n:'Комплекс 1: грудь · трицепс · ноги · пресс',s:3,ex:['bench','inc','fly','pushd','sq','lext','crunch']},
+   {n:'Комплекс 2: спина · плечи · бицепс · ноги · пресс',s:3,ex:['pull','row','ohp','lat','bi','rdl','legc','legr']}],
+3:[{n:'Жимовой день: грудь · плечи · трицепс',s:3,ex:['bench','inc','ohp','lat','tri','pushd']},
+   {n:'Тяговый день: спина · бицепс · задняя дельта',s:3,ex:['pull','row','pd','rear','bi','ham']},
+   {n:'Ноги · ягодицы · пресс',s:3,ex:['sq','rdl','lp','legc','calf','crunch','legr']}],
+4:[{n:'Верх A: грудь · спина',s:4,ex:['bench','row','inc','pd','fly','shrug']},
+   {n:'Низ A: квадрицепс · ягодицы · пресс',s:4,ex:['sq','lp','lunge','lext','calf','crunch']},
+   {n:'Верх B: плечи · руки',s:4,ex:['ohp','lat','rear','bi','tri','ham','pushd']},
+   {n:'Низ B: задняя поверхность · ягодицы · пресс',s:4,ex:['dl','rdl','hipt','legc','calf','legr']}],
+5:[{n:'Грудь · трицепс',s:4,ex:['bench','inc','fly','dips','tri','pushd']},
+   {n:'Спина · бицепс',s:4,ex:['pull','row','pd','dbrow','bi','ham']},
+   {n:'Ноги · ягодицы',s:4,ex:['sq','lp','rdl','lunge','legc','calf']},
+   {n:'Плечи · трапеции · пресс',s:4,ex:['ohp','lat','rear','shrug','crunch','legr']},
+   {n:'Руки · пресс · кардио',s:4,ex:['bi','tri','ham','pushd','crunch','ell']}]};
+const DEF={1:['Ср'],2:['Пн','Чт'],3:['Пн','Ср','Пт'],4:['Пн','Вт','Чт','Пт'],5:['Пн','Вт','Ср','Чт','Пт']};
+const HINT={1:'Одна тренировка: всё тело за раз, базовые движения, по 2 подхода.',
+2:'Два комплекса, в каждом ноги и пресс: верх делится на «грудь + трицепс» и «спина + плечи + бицепс». По 3 подхода.',
+3:'Классическое разделение «жим / тяга / ноги». Каждая группа мышц работает раз в неделю, по 3 подхода.',
+4:'Верх / низ дважды в неделю: каждая группа мышц получает 2 стимула. По 4 подхода на базовые, 3 на изолирующие.',
+5:'Разделение по группам мышц с пятым днём на руки, пресс и кардио. По 4 подхода на базовые, 3 на изолирующие.'};
+
+const mkEx=(k,n)=>L[k].t==='c'?{k,m:20,p:50}:{k,s:Array.from({length:5},(_,i)=>({l:'',r:i<n?10:''}))};
+const gen=f=>({freq:f,days:PR[f].map((c,i)=>({n:c.n,day:DEF[f][i],ex:c.ex.map((k,j)=>mkEx(k,j<2?c.s:Math.max(2,c.s-1)))}))});
+
+let P=LS.get('gc2_p',{sex:'m',age:30,h:175,w:75});
+let SET=Object.assign({rest:90,lvl:4,cal:true},LS.get('gc2_set',{}));
+let PL=LS.get('gc2_plan',{freq:0,days:[]});
+let J=Object.assign({date:today(),name:'',ex:[],wk:''},LS.get('gc2_draft',{}));
+let JR=LS.get('gc2_journal',[]);
+const save=()=>{LS.set('gc2_p',P);LS.set('gc2_set',SET);LS.set('gc2_plan',PL);LS.set('gc2_draft',J);LS.set('gc2_journal',JR)};
+
+// Модель: силовые = MET по интенсивности × время подхода и отдыха + механическая работа; кардио, плавание, баня = MET по % нагрузки.
+// Поправка по смарт-часам: отношение фактического расхода к расчётному по последним тренировкам из журнала.
+let F={s:1,o:1,A:null};
+function updF(){
+  if(!SET.cal){F={s:1,o:1,A:null};return}
+  const so=[...JR].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+  const r=a=>{const x=a.filter(j=>j.wk>0&&j.mk>0).slice(-12);const w=x.reduce((q,j)=>q+j.wk,0),m=x.reduce((q,j)=>q+j.mk,0);return m?{f:Math.min(3,Math.max(.5,w/m)),n:x.length}:null};
+  const A=r(so),S=r(so.filter(j=>j.kind==='s')),O=r(so.filter(j=>j.kind==='o'));
+  F={s:(S||A||{f:1}).f,o:(O||A||{f:1}).f,A};
+}
+function rawEx(e,w,rest){
+  const d=L[e.k];
+  if(d.t==='c')return (d.a+(d.b-d.a)*Math.min(100,+e.p||0)/100)*w*(+e.m||0)/60;
+  let k=0;
+  e.s.forEach(s=>{const r=+s.r||0;if(r<=0)return;
+    const eff=(+s.l||0)+d.bw*w;
+    k+=SET.lvl*w*(r*3.5+rest)/3600+r*eff*9.81*d.rom*1.3/.25/4184;});
+  return k;
+}
+const calcEx=(e,w,rest)=>rawEx(e,w,rest)*(L[e.k].t==='s'?F.s:F.o);
+function tot(list){
+  let k=0,m=0,ton=0,sec=0,hs=0,ho=0;
+  list.forEach(e=>{const r=rawEx(e,P.w,SET.rest),st=L[e.k].t==='s';m+=r;k+=r*(st?F.s:F.o);st?hs++:ho++;
+    if(!st)sec+=(+e.m||0)*60;
+    else e.s.forEach(x=>{const q=+x.r||0;if(q>0){ton+=q*(+x.l||0);sec+=q*3.5+SET.rest}});});
+  return{k,m,ton,min:sec/60,kind:hs&&ho?'m':hs?'s':'o'};
+}
+const bmr=()=>10*P.w+6.25*P.h-5*P.age+(P.sex==='m'?5:-161);
+const list=c=>c==='j'?J.ex:(PL.days[+c.slice(1)]||{}).ex;
+
+function exHTML(c,e,i){
+  const d=L[e.k],at=`data-c="${c}" data-i="${i}"`;
+  let body;
+  if(d.t==='c')body=`<div class="cg"><div><label>Минуты</label><input type="number" min="0" ${at} data-f="m" value="${e.m}"></div>
+<div><label>${d.lab}</label><input type="number" min="0" max="100" step="10" ${at} data-f="p" value="${e.p}"></div></div>`;
+  else body='<div class="sets">'+e.s.map((s,j)=>`<div class="sc"><label>Подход ${j+1}</label>
+<input type="number" min="0" step="0.5" placeholder="кг" ${at} data-s="${j}" data-f="l" value="${s.l}">
+<input type="number" min="0" placeholder="повт" ${at} data-s="${j}" data-f="r" value="${s.r}"></div>`).join('')+'</div>';
+  return `<div class="ex"><div class="eh"><b>${d.n} <span class="mu">· ${d.g}</span></b><span class="k" id="k-${c}-${i}"></span><button class="btn x" ${at} data-del="1" title="Убрать">×</button></div>${body}</div>`;
+}
+function listHTML(c){
+  const gs={};Object.keys(L).forEach(k=>(gs[L[k].g]=gs[L[k].g]||[]).push(k));
+  const opts=Object.keys(gs).map(g=>`<optgroup label="${g}">`+gs[g].map(k=>`<option value="${k}">${L[k].n}</option>`).join('')+'</optgroup>').join('');
+  return (list(c)||[]).map((e,i)=>exHTML(c,e,i)).join('')+
+  `<div class="row" style="margin-top:10px"><div style="flex:3"><label>Добавить упражнение</label><select id="sel-${c}">${opts}</select></div><button class="btn g" data-add="${c}">+ Добавить</button></div>
+<div class="tot" id="tot-${c}"></div>`;
+}
+function refresh(){
+  updF();
+  const cs=PL.days.map((_,i)=>'p'+i).concat('j');
+  cs.forEach(c=>{const l=list(c);if(!l)return;
+    l.forEach((e,i)=>{const el=$(`#k-${c}-${i}`);if(el)el.textContent=Math.round(calcEx(e,P.w,SET.rest))+' ккал'});
+    const t=tot(l),el=$('#tot-'+c);if(el)el.textContent=`Итого: ${Math.round(t.k)} ккал · тоннаж ${Math.round(t.ton)} кг · около ${Math.round(t.min)} мин`;});
+  let wk=0;PL.days.forEach(d=>wk+=tot(d.ex).k);
+  $('#weekK').textContent=Math.round(wk);$('#weekN').textContent=PL.days.length;
+  $('#calinfo').textContent=!SET.cal?'Поправка отключена: расчёт без данных часов.':F.A?`Поправка по часам: силовые ×${F.s.toFixed(2)}, остальное ×${F.o.toFixed(2)} (по ${F.A.n} тренировкам с данными часов). Все расчёты в плане уже её учитывают.`:'Данных с часов пока нет: вносите расход в журнале, и план подстроится под ваши часы.';
+}
+function renderPlan(){
+  $('#fq').innerHTML=[1,2,3,4,5].map(f=>`<button class="${PL.freq===f?'on':''}" data-freq="${f}">${f} раз${f<5?'а':''}</button>`).join('');
+  $('#fhint').textContent=PL.freq?HINT[PL.freq]:'Выберите количество тренировок: программа предложит комплексы и упражнения.';
+  $('#rest').value=SET.rest;$('#lvl').value=SET.lvl;$('#usecal').checked=!!SET.cal;
+  $('#weekCard').hidden=!PL.freq;
+  $('#days').innerHTML=PL.days.map((d,ci)=>`<div class="card"><div class="row"><div style="flex:3"><label>Комплекс ${ci+1}</label><input data-pn="${ci}" value="${esc(d.n)}"></div>
+<div style="max-width:110px"><label>День</label><select data-pd="${ci}">${DAYS.map(x=>`<option ${x===d.day?'selected':''}>${x}</option>`).join('')}</select></div></div>${listHTML('p'+ci)}</div>`).join('');
+  refresh();
+}
+function renderJournal(){
+  $('#jdate').value=J.date;$('#jname').value=J.name;$('#jwk').value=J.wk;
+  $('#jsel').innerHTML=PL.days.length?PL.days.map((d,i)=>`<option value="${i}">${d.day}: ${esc(d.n)}</option>`).join(''):'<option value="">Сначала составьте план</option>';
+  $('#jform').innerHTML=listHTML('j');refresh();
+  const wk=new Date(Date.now()-7*864e5),ws=wk.getFullYear()+'-'+String(wk.getMonth()+1).padStart(2,'0')+'-'+String(wk.getDate()).padStart(2,'0');
+  const w7=JR.filter(j=>j.date>ws),sm=a=>a.reduce((x,j)=>x+j.kcal,0);
+  $('#jsum').innerHTML=`<div>Тренировок всего<b>${JR.length}</b></div><div>За 7 дней<b>${w7.length}</b></div><div>Ккал за 7 дней<b>${Math.round(sm(w7))}</b></div><div>Ккал всего<b>${Math.round(sm(JR))}</b></div><div>Тоннаж за 7 дней, кг<b>${Math.round(w7.reduce((x,j)=>x+j.ton,0))}</b></div>`;
+  const ls=[...JR].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  $('#jlist').innerHTML=ls.length?ls.map(j=>`<div class="je"><div class="h"><div><b>${j.date.split('-').reverse().join('.')}</b>${j.name?' · '+esc(j.name):''}
+<div class="mu">${Math.round(j.kcal)} ккал ${j.wk>0?'(по часам)':'(расчёт)'} · тоннаж ${Math.round(j.ton)} кг · ${Math.round(j.min)} мин · вес ${j.w} кг${j.wk>0&&j.mk?' · расчёт без поправки '+Math.round(j.mk):''}</div>
+<div style="margin-top:6px;max-width:230px"><label>Расход по часам, ккал</label><input type="number" min="0" data-wk="${j.id}" value="${j.wk||''}"></div></div>
+<button class="btn x" data-dj="${j.id}">×</button></div>
+${j.ex.map(e=>{const d=L[e.k];if(!d)return'';
+  const t=d.t==='c'?`${e.m} мин, ${e.p}%`:e.s.filter(s=>+s.r>0).map(s=>`${s.l||0}×${s.r}`).join(', ')||'—';
+  return `<span class="pill"><b>${d.n}:</b> ${t}</span>`}).join('')}</div>`).join(''):'Записей пока нет.';
+}
+function renderProfile(){
+  $('#sex').value=P.sex;$('#age').value=P.age;$('#h').value=P.h;$('#w').value=P.w;
+  const b=bmr();$('#bmr').textContent=Math.round(b)+' ккал';$('#tdee').textContent=Math.round(b*1.55)+' ккал';
+  $('#bmi').textContent=(P.w/Math.pow(P.h/100,2)).toFixed(1);
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target,ds=t.dataset;
+  if(ds.t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b===t));
+    ['plan','journal','profile'].forEach(s=>$('#'+s).hidden=s!==ds.t);
+    if(ds.t==='journal')renderJournal();if(ds.t==='plan')renderPlan();return}
+  if(ds.freq){PL=gen(+ds.freq);save();renderPlan();return}
+  if(ds.del){list(ds.c).splice(+ds.i,1);save();ds.c==='j'?renderJournal():renderPlan();return}
+  if(ds.add){const k=$('#sel-'+ds.add).value;list(ds.add).push(mkEx(k,3));save();ds.add==='j'?renderJournal():renderPlan();return}
+  if(ds.dj){JR=JR.filter(j=>j.id!=ds.dj);save();renderJournal();return}
+  if(t.id==='saveplan'){save();t.textContent='Сохранено ✓';setTimeout(()=>t.textContent='Сохранить план',1500)}
+  if(t.id==='jfill'){const d=PL.days[+$('#jsel').value];if(!d)return;J.ex=JSON.parse(JSON.stringify(d.ex));J.name=d.n;save();renderJournal()}
+  if(t.id==='jclear'){J.ex=[];J.name='';J.wk='';save();renderJournal()}
+  if(t.id==='tolog'){const ex=J.ex.filter(e=>L[e.k].t==='c'?+e.m>0:e.s.some(s=>+s.r>0));if(!ex.length)return;
+    const r=tot(ex),wk=parseFloat(J.wk)||0;JR.push({id:Date.now(),date:J.date||today(),name:J.name,kcal:wk>0?wk:r.k,mk:r.m,wk:wk>0?wk:0,kind:r.kind,ton:r.ton,min:r.min,w:P.w,ex:JSON.parse(JSON.stringify(ex))});
+    J.ex=[];J.name='';J.wk='';save();renderJournal()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,ds=t.dataset;
+  if(ds.f&&ds.c){const e2=list(ds.c)[+ds.i];if(!e2)return;
+    const v=t.value===''?'':parseFloat(t.value);
+    if(ds.s!=null)e2.s[+ds.s][ds.f]=v;else e2[ds.f]=v;save();refresh();return}
+  if(ds.pn!=null){PL.days[+ds.pn].n=t.value;save();return}
+  if(ds.pd!=null){PL.days[+ds.pd].day=t.value;save();return}
+  if(t.id==='rest'){SET.rest=Math.max(0,parseFloat(t.value)||0);save();refresh()}
+  if(t.id==='jwk'){J.wk=t.value;save();return}
+  if(t.id==='lvl'){SET.lvl=+t.value;save();refresh();return}
+  if(t.id==='usecal'){SET.cal=t.checked;save();refresh();return}
+  if(t.id==='jdate'){J.date=t.value;save()}
+  if(t.id==='jname'){J.name=t.value;save()}
+  if(['sex','age','h','w'].includes(t.id)){P[t.id]=t.id==='sex'?t.value:(parseFloat(t.value)||P[t.id]);save();renderProfile();refresh()}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.dataset.wk;if(!id)return;
+  const j=JR.find(x=>x.id==id);if(!j)return;
+  j.wk=parseFloat(e.target.value)||0;updF();
+  j.kcal=j.wk>0?j.wk:(j.mk||0)*(j.kind==='s'?F.s:j.kind==='o'?F.o:(F.A?F.A.f:1));
+  save();renderJournal();
+});
+renderProfile();renderPlan();
+</script>
+</body>
+</html>
